@@ -48,3 +48,8 @@
 - [ ] Organize Knowledge Pillars into Social Sciences and STEM Sciences, with Economics and Physics available
 - [ ] Match the existing homepage window style and make room for future subjects
 - [ ] Verify homepage navigation and layout across desktop and mobile
+
+## Navigation and chatbot reliability (requested 2026-12-02)
+- [ ] Trace reported navigation and chatbot failures to shared causes
+- [ ] Fix confirmed issues without changing unrelated behavior
+- [ ] Verify primary navigation and chatbot interactions in the live preview

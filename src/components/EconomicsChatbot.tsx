@@ -783,6 +783,10 @@ export default function EconomicsChatbot({
   const streamTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const analyzeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  useEffect(() => {
+    setPersona(initialPersona ?? 'a-level');
+  }, [initialPersona]);
+
   // Dim 3D background when chatbot section is in view
   useEffect(() => {
     const section = chatSectionRef.current;
@@ -870,8 +874,11 @@ export default function EconomicsChatbot({
       }, 8000);
     }
     
-    // After 120s global timeout, show error state (matches backend stream limit)
+    let didTimeout = false;
+    // Abort the request if the server never completes the response stream.
     streamTimeoutRef.current = setTimeout(() => {
+      didTimeout = true;
+      abortControllerRef.current?.abort();
       setStreamState('error');
     }, 120000);
     
@@ -896,11 +903,7 @@ export default function EconomicsChatbot({
         signal: abortControllerRef.current.signal,
       });
 
-      // Clear timeouts on response
-      if (streamTimeoutRef.current) {
-        clearTimeout(streamTimeoutRef.current);
-        streamTimeoutRef.current = null;
-      }
+      // The response body may still stall after headers arrive, so keep the hard timeout active.
       if (analyzeTimeoutRef.current) {
         clearTimeout(analyzeTimeoutRef.current);
         analyzeTimeoutRef.current = null;
@@ -976,11 +979,6 @@ export default function EconomicsChatbot({
                 setStreamState('streaming');
                 hasStartedContent = true;
                 
-                // Clear timeouts once we start receiving content
-                if (streamTimeoutRef.current) {
-                  clearTimeout(streamTimeoutRef.current);
-                  streamTimeoutRef.current = null;
-                }
                 if (analyzeTimeoutRef.current) {
                   clearTimeout(analyzeTimeoutRef.current);
                   analyzeTimeoutRef.current = null;
@@ -1031,6 +1029,10 @@ export default function EconomicsChatbot({
         }
       }
       
+      if (streamTimeoutRef.current) {
+        clearTimeout(streamTimeoutRef.current);
+        streamTimeoutRef.current = null;
+      }
       setStreamState('idle');
       setRetryCount(0);
 
@@ -1043,7 +1045,7 @@ export default function EconomicsChatbot({
         });
       }
     } catch (error) {
-      setStreamState('idle');
+      setStreamState(didTimeout ? 'error' : 'idle');
       
       if (streamTimeoutRef.current) {
         clearTimeout(streamTimeoutRef.current);
@@ -1055,6 +1057,7 @@ export default function EconomicsChatbot({
       }
       
       if (error instanceof Error && error.name === 'AbortError') {
+        if (didTimeout) throw new Error('The reply took too long. Please try a shorter question.');
         return;
       }
       
@@ -1064,7 +1067,7 @@ export default function EconomicsChatbot({
 
   const handleSend = async (query?: string) => {
     const rawText = query || input.trim();
-    if ((!rawText && !uploadedImage) || isLoading) return;
+    if ((!rawText && !uploadedImage && !documentText) || isLoading) return;
 
     // Guest message limit — gate after 4 free messages
     if (!user && guestMessageCount >= GUEST_MESSAGE_LIMIT) {
@@ -1096,7 +1099,7 @@ export default function EconomicsChatbot({
 
     const userMsg: Message = { 
       role: 'user', 
-      content: messageText || (uploadedImage ? `[Uploaded image: ${uploadedImageName}]` : ''), 
+      content: messageText || (uploadedImage ? `[Uploaded image: ${uploadedImageName}]` : documentText ? `[Uploaded document: ${documentName}]` : ''), 
       id: generateId(),
       ...(uploadedImage ? { imageUrl: uploadedImage } : {}),
     };

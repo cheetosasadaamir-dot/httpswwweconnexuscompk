@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, BookOpen, Lock, Star } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -29,6 +29,7 @@ const Header = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const { isAuthenticated, requireAuth } = useAuthGate();
+  const pendingSectionRef = useRef<string | null>(null);
 
   useEffect(() => {
     setIsMobileMenuOpen(false);
@@ -43,48 +44,50 @@ const Header = () => {
     return () => window.removeEventListener('keydown', onEscape);
   }, [isMobileMenuOpen]);
 
-  const scrollToSection = useCallback((sectionId: string, closeMobileMenu = false) => {
-    if (closeMobileMenu) {
-      setIsMobileMenuOpen(false);
-    }
+  const executeSectionScroll = useCallback((sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (!element) return false;
 
-    const executeScroll = () => {
-      const element = document.getElementById(sectionId);
-      if (element) {
-        const offset = 80;
-        const elementPosition = element.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.pageYOffset - offset;
+    const offsetPosition = element.getBoundingClientRect().top + window.pageYOffset - 80;
+    window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+    window.setTimeout(() => {
+      element.classList.add('section-highlight');
+      const firstCard = document.querySelector('[data-first-chapter="true"]');
+      firstCard?.classList.add('glassmorphism-highlight');
+      window.setTimeout(() => firstCard?.classList.remove('glassmorphism-highlight'), 2000);
+      window.setTimeout(() => element.classList.remove('section-highlight'), 2000);
+    }, 500);
+    return true;
+  }, []);
 
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: 'smooth',
-        });
-
-        // Trigger highlight animation
-        setTimeout(() => {
-          element.classList.add('section-highlight');
-          // Highlight first card
-          const firstCard = document.querySelector('[data-first-chapter="true"]');
-          if (firstCard) {
-            firstCard.classList.add('glassmorphism-highlight');
-            setTimeout(() => {
-              firstCard.classList.remove('glassmorphism-highlight');
-            }, 2000);
-          }
-          setTimeout(() => {
-            element.classList.remove('section-highlight');
-          }, 2000);
-        }, 500);
+  useEffect(() => {
+    if (location.pathname !== '/' || !pendingSectionRef.current) return;
+    let attempts = 0;
+    let frame = 0;
+    const attemptScroll = () => {
+      const sectionId = pendingSectionRef.current;
+      if (!sectionId) return;
+      if (executeSectionScroll(sectionId)) {
+        pendingSectionRef.current = null;
+        return;
       }
+      attempts += 1;
+      if (attempts < 60) frame = window.requestAnimationFrame(attemptScroll);
+      else pendingSectionRef.current = null;
     };
+    frame = window.requestAnimationFrame(attemptScroll);
+    return () => window.cancelAnimationFrame(frame);
+  }, [executeSectionScroll, location.pathname]);
 
+  const scrollToSection = useCallback((sectionId: string, closeMobileMenu = false) => {
+    if (closeMobileMenu) setIsMobileMenuOpen(false);
     if (location.pathname === '/') {
-      executeScroll();
-    } else {
-      navigate('/');
-      setTimeout(executeScroll, 150);
+      executeSectionScroll(sectionId);
+      return;
     }
-  }, [location.pathname, navigate]);
+    pendingSectionRef.current = sectionId;
+    navigate('/');
+  }, [executeSectionScroll, location.pathname, navigate]);
 
   return (
     <header className="sticky top-0 left-0 right-0 z-[9999] pointer-events-auto bg-[rgba(0,30,60,0.9)] backdrop-blur-xl border-b border-[rgba(58,141,255,0.1)] shadow-lg shadow-black/20 py-1">
