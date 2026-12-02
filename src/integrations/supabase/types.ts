@@ -26,6 +26,7 @@ export type Database = {
           response_text: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           expires_at?: string
@@ -56,6 +57,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -80,6 +82,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -116,6 +119,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           client_message_id?: string | null
           content: string
@@ -148,6 +152,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           gmail: string
@@ -171,6 +176,7 @@ export type Database = {
           persona: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -207,6 +213,7 @@ export type Database = {
           updated_at: string
           year: number
         }
+        ComputedFields: never
         Insert: {
           correct_answer: string
           created_at?: string
@@ -262,6 +269,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           chapter_id: string
           content?: string | null
@@ -291,6 +299,7 @@ export type Database = {
           page: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -314,6 +323,7 @@ export type Database = {
           user_email: string
           whatsapp_verified: boolean
         }
+        ComputedFields: never
         Insert: {
           access_status?: boolean
           created_at?: string
@@ -345,6 +355,7 @@ export type Database = {
           longitude: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           city?: string | null
@@ -384,6 +395,7 @@ export type Database = {
           source_url: string
           title: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           content: string
@@ -418,6 +430,7 @@ export type Database = {
           review_text: string
           reviewer_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -441,6 +454,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
