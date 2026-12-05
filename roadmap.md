@@ -53,3 +53,8 @@
 - [ ] Trace reported navigation and chatbot failures to shared causes
 - [ ] Fix confirmed issues without changing unrelated behavior
 - [ ] Verify primary navigation and chatbot interactions in the live preview
+
+## Physics chapter integration (requested 2026-12-05)
+- [ ] Inspect all ten uploaded chapter files and identify their lesson structure and dependencies
+- [ ] Integrate them as chapters under Physics in the STEM learning area
+- [ ] Verify chapter navigation, content rendering, and responsive reading
