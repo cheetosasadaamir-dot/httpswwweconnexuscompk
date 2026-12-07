@@ -208,8 +208,8 @@ const KnowledgePillars = () => {
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 lg:gap-8">
           <PillarCard
             title="Physics"
-            description="Explore motion, energy, forces, and the principles that describe the physical world."
-            href="/chat?subject=physics"
+            description="Study ten interactive chapters, from scientific models and measurement to motion and forces."
+            href="/physics"
             icons={[Atom, Activity, TrendingUp]}
             gradient={stemGradient}
             hoverGradient={stemHover}

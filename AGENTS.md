@@ -2,3 +2,4 @@ Keep route changes immediate and reset page scroll only when the pathname change
 Use the compact navigation below the wide-desktop breakpoint because the full navigation and search do not fit comfortably on tablets and small laptops.
 Derive externality equilibria and short-run cost turning points from the shared economic models, with numerical tests; rounded labels must not determine plotted points.
 Clip sampled curves to their plotting bounds instead of clamping economic values; clamping invents false flat curve segments.
+Serve uploaded Physics chapters as sandboxed, same-app HTML inside the Physics reader so interactions remain intact without mixing lesson code into the app shell.

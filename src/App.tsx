@@ -31,6 +31,7 @@ const MarketFailure = lazy(() => import("./pages/MarketFailure"));
 const Microeconomics = lazy(() => import("./pages/Microeconomics"));
 const Macroeconomics = lazy(() => import("./pages/Macroeconomics"));
 const Economics = lazy(() => import("./pages/Economics"));
+const Physics = lazy(() => import("./pages/Physics"));
 
 // Foundation Macro chapters
 const ADASEquilibrium = lazy(() => import("./pages/as-macro/ADASEquilibrium"));
@@ -124,6 +125,7 @@ const AnimatedRoutes = () => {
           
           {/* Main Landing Pages */}
           <Route path="/economics" element={<Economics />} />
+          <Route path="/physics" element={<Physics />} />
           <Route path="/microeconomics" element={<Microeconomics />} />
           <Route path="/macroeconomics" element={<Macroeconomics />} />
           
