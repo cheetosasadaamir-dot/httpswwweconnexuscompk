@@ -58,3 +58,8 @@
 - [ ] Inspect all ten uploaded chapter files and identify their lesson structure and dependencies
 - [ ] Integrate them as chapters under Physics in the STEM learning area
 - [ ] Verify chapter navigation, content rendering, and responsive reading
+
+## Authentication login reliability (requested 2026-12-09)
+- [ ] Reproduce the sign-in flow and identify the blocking cause
+- [ ] Fix confirmed login or modal failures without changing provider settings unnecessarily
+- [ ] Verify the signed-in flow and return navigation in the live preview
